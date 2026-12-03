@@ -16,8 +16,8 @@ if not API_KEY:
 
 youtube = build("youtube", "v3", developerKey=API_KEY)
 
-KOTA_LIMITI = 8500        # Günlük 10.000 kotanın dolmaması için emniyet freni
-HEDEF_TEMIZ_YORUM = 350    # Filtreden geçen 50 yeni temiz yorum toplanınca durur **(GEÇİCİ 100 YORUM DENEME AMAÇLI)**
+KOTA_LIMITI = 8500        # Günlük 10.000 kotanın dolmaması için fren
+HEDEF_TEMIZ_YORUM = 350    # Filtreden geçen 350 yeni temiz yorum toplanınca durur **(GEÇİCİ 350 YORUM DENEME AMAÇLI)**
 GUN_SAYISI = 3
 MIN_SURE_SANIYE = 95      # 1.5 dakikadan kısa videoları eler
 MAX_SURE_SANIYE = 3600    # 1 saatten uzun videoları (uzun podcast ve sohbet yayınları) eler         
@@ -32,7 +32,7 @@ TAKIP_EDILECEK_KANALLAR = ["UCHnYG8F-N7mhzFrJ22iEdJg",   #Avenox
                            "UCL1Rp1QrhuRhl-sjP5KYwhw"    #Can Değer
                            ]   
 
-# 2. Kaynak: YouTube genelinde aranacak anahtar kelimeler (KELİME LİSTESİ DENEME AMAÇLI KISALTILDI)
+# 2. Kaynak: YouTube genelinde aranacak anahtar kelimeler 
 ARAMA_KELIMELERI = [
     "Claude",
     "DeepSeek",
@@ -87,7 +87,6 @@ DOLGU_KELIMELERI = {
 
 # Eğlence/magazin kategorilerindeki videolar elenir
 YASAKLI_KATEGORILER = {
-    "24",  # Eğlence (TikTok derlemeleri, fenomen videoları)
     "23",  # Komedi / Skeç
     "20",  # Oyun
     "10",  # Müzik
@@ -177,7 +176,7 @@ def spam_mi(text):
     return dolgu_orani >= 0.45
 
 def sureyi_saniyeye_cevir(iso_sure):
-    """YouTube API'nin ISO 8601 formatındaki süresini (örn. PT1H15M30S) saniyeye çevirir."""
+    """YouTube API'nin ISO 8601 formatındaki süresini saniyeye çevirir."""
     eslesme = re.match(r"^P(?:(\d+)D)?T?(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?$", iso_sure or "")
     if not eslesme:
         return 0
@@ -358,7 +357,7 @@ def main():
 
         print(f"\nToplam {len(bulunan_videolar)} tekil aday video bulundu. Türkçe dil ve istatistik filtresi uygulanıyor...")
 
-        # 5.3. ADIM: Dil Filtresi + 300 İzlenme / 6 Yorum Barajı
+        # 5.3. ADIM: Dil Filtresi + 150 İzlenme / 3 Yorum Barajı
         stats = video_istatistiklerini_al(list(bulunan_videolar.keys()))
         terim_gruplari = {}
 
@@ -445,7 +444,7 @@ def main():
         print(f"\n--- KAYIT İŞLEMİ (Toplam Harcanan Kota: {harcanan_kota}) ---")
         if nihai_veri:
             yeni_df = pd.DataFrame(nihai_veri)
-            dosya_adi = "yt_yorumlar.csv"
+            dosya_adi = "yt_veri.csv"
 
             if os.path.exists(dosya_adi):
                 eski_df = pd.read_csv(dosya_adi, sep=";")
